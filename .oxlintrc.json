@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "oxc", "import", "react"],
+  "categories": {
+    "style": "allow",
+    "correctness": "error"
+    // "restriction": "warn"
+  },
+  "rules": {
+    "react/rules-of-hooks": "error"
+  },
+  "env": {
+    "builtin": true
+  }
+}
