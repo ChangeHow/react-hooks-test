@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { observer } from 'mobx-react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
@@ -18,11 +19,55 @@ const Demo = (props) => {
         const a = useMemo(() => {
           console.log('un reported error')
         }, [])
+        const b = useCallback(() => {}, [])
         return <div>Demo: {props.name}</div>
       }}
     </Foo>
   )
 }
+
+// report nothing in mobx-react
+const DemoObserver = observer((props) => {
+  if (props.condition) {
+    useEffect(() => {
+      console.log('Work well!')
+    })
+  }
+
+  return (
+    <Foo>
+      {props => {
+        const a = useMemo(() => {
+          console.log('un reported error')
+        }, [])
+        return <div>Demo: {props.name}</div>
+      }}
+    </Foo>
+  )
+})
+
+function HOC(Component) {
+  return Component;
+}
+
+const DemoHOC = HOC((props) => {
+  if (props.condition) {
+    useEffect(() => {
+      console.log('Work well!')
+    })
+  }
+
+  return (
+    <Foo>
+      {props => {
+        const a = useMemo(() => {
+          console.log('un reported error')
+        }, [])
+        return <div>Demo: {props.name}</div>
+      }}
+    </Foo>
+  )
+})
 
 function App() {
   const [count, setCount] = useState(0)
